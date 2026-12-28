@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.10] - 2026-12-29
+
+### Fixed
+
+- `engines.dsh` now declares `^0.4.0-rc.1` instead of the stale
+  `>=0.2.2-rc.1 <0.3.0` range, so DSH 0.4.0-rc.1 accepts and loads the bundle
+  again.
+- Install pins moved to v1.0.10; the eight vendored skills and the registration
+  logic are unchanged.
+
 ## [1.0.9] - 2026-11-18
 
 ### Fixed

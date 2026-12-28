@@ -1,6 +1,6 @@
 {
   "name": "@chonwai/dsh-gsap-skills",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "private": true,
   "description": "GreenSock's official GSAP skills packaged as an unofficial DeepSeek Harness bundle (eight skills, no runtime scripts).",
   "license": "MIT",
@@ -67,6 +67,6 @@
   },
   "engines": {
     "node": ">=22",
-    "dsh": ">=0.2.2-rc.1 <0.3.0"
+    "dsh": "^0.4.0-rc.1"
   }
 }
