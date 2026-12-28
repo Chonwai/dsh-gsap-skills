@@ -18,13 +18,13 @@ MIT**——每個專案要按 GreenSock 的授權自行安裝 GSAP。
 |---|---|
 | 從解包後的套件跑 `npm pack` tarball 完整性與各道閘門（`npm test`、host/registry smoke、checksums） | 實際的 **Plugins 頁 UI 流程**（對話方塊、信任確認框、Enable now）——本文只按預期 UI 行為記錄，本 repo 沒有端到端重測 |
 | 真實 DSH 的 `parseInstallSpec` 接受文中列出的形式（並拒絕 tree URL／相對路徑） | 安裝到受管理的 DSH profile——release 驗證時沒有安裝任何 profile |
-| `npm install github:…#v1.0.9` 能把 tag 解析到正確的 commit | npm registry 通道（本套件是 `private`） |
+| `npm install github:…#v1.0.10` 能把 tag 解析到正確的 commit | npm registry 通道（本套件是 `private`） |
 | 用 `tools/check-release.sh` 檢查 version／checksums／release 一致性 | GSAP runtime 動畫行為（本 bundle 只隨附文件，不是函式庫） |
 
 ## 1. 前置條件
 
-- **DSH desktop 0.2.2-rc.1，或 0.2.x 線內更新的版本**
-  （`engines.dsh: ">=0.2.2-rc.1 <0.3.0"`）。
+- **DSH desktop 0.4.0-rc.1，或 0.4.x 線內更新的版本**
+  （`engines.dsh: "^0.4.0-rc.1"`）。
 - 一個**受管理的 DSH profile**（desktop app 的 `desktop` profile，或由 CLI 管理
   的 profile）。desktop app 自己管理它的 profile；請用 Plugins 頁或
   `plugin_manager`，不要用 `dsh plugin add`。
@@ -44,12 +44,12 @@ install-spec 解析器驗證過；hosted git URL 與 shorthand spec 允許帶
 | 形式 | 範例 |
 |---|---|
 | 本地絕對目錄 | `/Users/you/dsh-gsap-skills` |
-| 本地絕對路徑 tarball | `/Users/you/Downloads/dsh-gsap-skills-1.0.9.tgz` |
-| http(s) tarball | `https://example.com/dsh-gsap-skills-1.0.9.tgz` |
-| git shorthand + tag | `github:Chonwai/dsh-gsap-skills#v1.0.9` |
-| git URL | `git+https://github.com/Chonwai/dsh-gsap-skills.git#v1.0.9` |
-| hosted repository URL + tag | `https://github.com/Chonwai/dsh-gsap-skills#v1.0.9` |
-| npm 包名（未來） | `@chonwai/dsh-gsap-skills@1.0.9` |
+| 本地絕對路徑 tarball | `/Users/you/Downloads/dsh-gsap-skills-1.0.10.tgz` |
+| http(s) tarball | `https://example.com/dsh-gsap-skills-1.0.10.tgz` |
+| git shorthand + tag | `github:Chonwai/dsh-gsap-skills#v1.0.10` |
+| git URL | `git+https://github.com/Chonwai/dsh-gsap-skills.git#v1.0.10` |
+| hosted repository URL + tag | `https://github.com/Chonwai/dsh-gsap-skills#v1.0.10` |
+| npm 包名（未來） | `@chonwai/dsh-gsap-skills@1.0.10` |
 
 強烈建議釘住 tag：branch 會移動，tag 不會。上面這些形式是等價的；hosted URL
 最適合貼到對話方塊。
@@ -61,13 +61,13 @@ Plugin Manager 會在 pnpm 看到 spec 之前先驗證。常見失敗有兩種�
 - GitHub **tree URL**——`https://github.com/Chonwai/dsh-gsap-skills/tree/main`
   或 `…/tree/v1.0.6`——會被拒絕，錯誤是
   `a URL must point at a git repository or a tarball`。請用 **repo 根** URL 加
-  tag：`https://github.com/Chonwai/dsh-gsap-skills#v1.0.9`。
+  tag：`https://github.com/Chonwai/dsh-gsap-skills#v1.0.10`。
 - **相對路徑**——`./x`、`../x`、`file:./x`——會被拒絕，錯誤是
   `a local path must be absolute`。請用絕對目錄或 `.tgz` 路徑
   （`/Users/you/...`）。
 
-`github:Chonwai/dsh-gsap-skills#v1.0.9` 與
-`git+https://github.com/Chonwai/dsh-gsap-skills.git#v1.0.9` 是被接受的替代
+`github:Chonwai/dsh-gsap-skills#v1.0.10` 與
+`git+https://github.com/Chonwai/dsh-gsap-skills.git#v1.0.10` 是被接受的替代
 形式，與 hosted URL 等價。
 
 ## 3. 通道 1——Plugins 頁（對朋友最推薦）
@@ -75,8 +75,8 @@ Plugin Manager 會在 pnpm 看到 spec 之前先驗證。常見失敗有兩種�
 1. 開啟側邊欄的 **DSH → Plugins**。
 2. **Add plugin** → **Install a third-party plugin**。
 3. 貼上釘好的 spec：
-   `https://github.com/Chonwai/dsh-gsap-skills#v1.0.9`
-   （或 `github:Chonwai/dsh-gsap-skills#v1.0.9`）。
+   `https://github.com/Chonwai/dsh-gsap-skills#v1.0.10`
+   （或 `github:Chonwai/dsh-gsap-skills#v1.0.10`）。
 4. 閱讀信任確認框並確認。DSH 會複製該 tag、加上 profile dependency 與 bundle
    row，並啟用 bundle。
 5. 如果對話方塊提供 **Enable now**，就接受它。
@@ -93,7 +93,7 @@ git 通道需要 `git` 與網路；私有 fork 需要它自己的憑證。
 在具備 Full access（或你能回答審批提示）的 session 裡：
 
 ```
-plugin_manager(action: "install_bundle", target: "https://github.com/Chonwai/dsh-gsap-skills#v1.0.9")
+plugin_manager(action: "install_bundle", target: "https://github.com/Chonwai/dsh-gsap-skills#v1.0.10")
 ```
 
 同樣接受絕對路徑、tarball URL 或 git 形式。傳回的 `application: "applied"` 表示
@@ -102,14 +102,14 @@ profile 已變更；它不代表執行中的 host 已掛載這個 row——預�
 
 ## 5. 通道 3——離線 tarball
 
-從 GitHub release 下載 `dsh-gsap-skills-1.0.9.tgz`，然後驗證並安裝它（`npm
-pack` 產出的同一份位元組叫 `chonwai-dsh-gsap-skills-1.0.9.tgz`；release asset 是
+從 GitHub release 下載 `dsh-gsap-skills-1.0.10.tgz`，然後驗證並安裝它（`npm
+pack` 產出的同一份位元組叫 `chonwai-dsh-gsap-skills-1.0.10.tgz`；release asset 是
 改過名的）：
 
 ```bash
-shasum -a 256 -c dsh-gsap-skills-1.0.9.tgz.sha256
+shasum -a 256 -c dsh-gsap-skills-1.0.10.tgz.sha256
 # then, in the Plugins dialog, paste the absolute path to the .tgz:
-#   /Users/you/Downloads/dsh-gsap-skills-1.0.9.tgz
+#   /Users/you/Downloads/dsh-gsap-skills-1.0.10.tgz
 ```
 
 `plugin_manager` 接受同樣的絕對 tarball 路徑。解包後的目錄也可以，只要路徑是
@@ -127,7 +127,7 @@ repo 一樣透過同樣的閘門。
 npm publish --access public        # after flipping private -> false for that release
 
 # friend
-plugin_manager(action: "install_bundle", target: "@chonwai/dsh-gsap-skills@1.0.9")
+plugin_manager(action: "install_bundle", target: "@chonwai/dsh-gsap-skills@1.0.10")
 ```
 
 釋出是一個由人刻意執行的動作；在 release notes 寫明之前，不要假設 registry
@@ -191,7 +191,7 @@ done
 | 顯示 installed/enabled，但重新載入後 skill 不見 | bundle rows 在 host 啟動時 compose | 重啟 DSH；開一個新的 session |
 | catalog 顯示 skill 的舊副本 | preset 會掃的目錄裡還有檔案層副本 | 跑 §8 的預檢／遷移 |
 | 安裝失敗，報 git／auth 錯誤 | 私有 fork、缺少 `git`，或網路問題 | 改用 release tarball（§5），或修好憑證 |
-| 安裝被拒，報 `engines`／版本資訊 | DSH 不在 `>=0.2.2-rc.1 <0.3.0` 範圍內 | 升級／降級 DSH；不要硬上 |
+| 安裝被拒，報 `engines`／版本資訊 | DSH 不在 `^0.4.0-rc.1` 範圍內 | 升級／降級 DSH；不要硬上 |
 | `plugin_manager` 找不到 `@chonwai/dsh-gsap-skills` | npm 通道尚未釋出 | 改用 git tag 或 tarball |
 | CI 顯示 `SKIP registry-smoke` | 可選的真實 registry 測試需要解包後的 `app.asar` | SKIP **不算**驗證；只有 `PASS` 才算 |
 | 專案裡 import `gsap` 報錯 | 本 bundle 只隨附文件，不是函式庫 | 在該專案按 GreenSock 的授權 `npm install gsap` |
@@ -202,7 +202,7 @@ done
 ```
 GSAP skills for DeepSeek Harness — unofficial bundle, 8 skills:
 https://github.com/Chonwai/dsh-gsap-skills
-DSH → Plugins → Add plugin → Install a third-party plugin → paste https://github.com/Chonwai/dsh-gsap-skills#v1.0.9
+DSH → Plugins → Add plugin → Install a third-party plugin → paste https://github.com/Chonwai/dsh-gsap-skills#v1.0.10
 Read the trust box and confirm, choose Enable now, restart DSH, then load /gsap-core.
 If skills don't appear: move ~/.agents/skills/gsap-* (and $DSH_HOME/skills, project .agents/skills) out of the skills root.
 ```
