@@ -5,7 +5,7 @@
 # INSTALL — @chonwai/dsh-gsap-skills
 
 本指南說明 DeepSeek Harness（DSH）bundle 的安裝、啟用、遷移、驗證、更新與回滾，
-以 macOS 上的 DSH **0.2.2-rc.1** 為準；同樣流程適用於任何受管理的 profile。
+以 macOS 上的 DSH **0.4.0-rc.1** 為準；同樣流程適用於任何受管理的 profile。
 
 > 本 bundle 是 Host-only：一個 plugin row 註冊 8 個 runtime skill。
 >

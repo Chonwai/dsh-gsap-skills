@@ -27,7 +27,7 @@ profile 已安装就不等于 catalog 的胜出条目是 bundle。
 ## 快速开始
 
 在 **Plugins → Add plugin → Install a third-party plugin** 里贴上
-`https://github.com/Chonwai/dsh-gsap-skills#v1.0.9`，按 **Enable now**，然后
+`https://github.com/Chonwai/dsh-gsap-skills#v1.0.10`，按 **Enable now**，然后
 **重启 DSH**、打开一个 session，载入 `/gsap-core`。其他通道（release
 tarball、agent／`plugin_manager`、未来的 npm）、验证方式、layer 迁移与疑难排解：
 [docs/DISTRIBUTION.zh-CN.md](docs/DISTRIBUTION.zh-CN.md)。
@@ -85,8 +85,10 @@ known-issues 文件里。Fail-loud 的 vendor 脚本会盯住每一个预期字�
 
 ## 需求
 
-- DeepSeek Harness **0.2.2-rc.1**（`engines.dsh: ">=0.2.2-rc.1 <0.3.0"`）。
-- Node.js **>= 22**（沿用 Harness 的要求）。
+- DeepSeek Harness **0.4.0-rc.1 或 0.4.x 线内更新的版本**
+  （`engines.dsh: "^0.4.0-rc.1"`）。
+- Node.js **>= 22** 用于开发或测试此套件；DSH 0.4 host 本身要求
+  **Node.js ^24.22.3 || >=26.13.1**。
 - 受管理的 DSH profile（Desktop app 的 `desktop` profile，或由 CLI 管理的
   profile）。
 - **GSAP 本身没有随附。** 这些 skill 只记录怎么用 GSAP；每个用户的项目要按
@@ -191,7 +193,7 @@ bundle 本身仍然需要重启 DSH。
   验证的，不是把每个动画放进浏览器实际跑过；套件没有随附 GSAP 库。
 - **上游是否已修。** issue #20/#21/#23 在 2026-11-09 时仍是 open；随附的更正
   属于本 bundle，不是上游的。
-- **非 macOS 主机**，以及 0.2.2-rc.1 以外的 DSH 版本。
+- **非 macOS 主机**，以及 `^0.4.0-rc.1` 范围以外的 DSH 版本。
 - **没有 npm 发布**：只能从 checkout 安装（`private: true`）。
 
 ## 上游已知问题

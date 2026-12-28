@@ -25,7 +25,7 @@ row；因此 `~/.agents/skills`、`$DSH_HOME/skills` 或專案 `.agents/skills` 
 ## 快速開始
 
 在 **Plugins → Add plugin → Install a third-party plugin** 貼上
-`https://github.com/Chonwai/dsh-gsap-skills#v1.0.9`，按 **Enable now**，然後
+`https://github.com/Chonwai/dsh-gsap-skills#v1.0.10`，按 **Enable now**，然後
 **重啟 DSH**、開新 session，載入 `/gsap-core`。其他安裝通道（release tarball、
 agent／`plugin_manager`、未來 npm）、驗證方式、layer 遷移與疑難排解：
 [docs/DISTRIBUTION.md](docs/DISTRIBUTION.zh-TW.md)。
@@ -83,8 +83,10 @@ settings/Config schema、沒有 system prompt 區段、沒有 telemetry、沒有
 
 ## 需求
 
-- DeepSeek Harness **0.2.2-rc.1**（`engines.dsh: ">=0.2.2-rc.1 <0.3.0"`）。
-- Node.js **>= 22**（跟 Harness 一致）。
+- DeepSeek Harness **0.4.0-rc.1 或 0.4.x 線內更新的版本**
+  （`engines.dsh: "^0.4.0-rc.1"`）。
+- Node.js **>= 22** 用於開發或測試此套件；DSH 0.4 host 本身要求
+  **Node.js ^24.22.3 || >=26.13.1**。
 - 受管理的 DSH profile（Desktop app 的 `desktop` profile，或 CLI 管理的
   profile）。
 - **GSAP 本身沒有隨附。** 這些 skill 只記錄怎麼用 GSAP；每個專案要依
@@ -189,7 +191,7 @@ watcher 在下一個 pre-step 接手（移除本身不需要重啟）；但**安
   驗證，不是逐個動畫在瀏覽器實跑；套件沒有隨附 GSAP。
 - **上游是否已修**：issue #20/#21/#23 在 2026-11-09 仍 open；這些更正是本
   bundle 的，不是上游的。
-- **非 macOS 主機**，以及 0.2.2-rc.1 以外的 DSH 版本。
+- **非 macOS 主機**，以及 `^0.4.0-rc.1` 範圍以外的 DSH 版本。
 - **沒有 npm 發布**：`private: true`，只從 checkout 安裝。
 
 ## 上游已知問題

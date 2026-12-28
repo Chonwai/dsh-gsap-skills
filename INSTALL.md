@@ -5,7 +5,7 @@
 # INSTALL — @chonwai/dsh-gsap-skills
 
 DeepSeek Harness (DSH) bundle installation, activation, migration, verification,
-updates and rollback. Written for DSH **0.2.2-rc.1** on macOS; the same flow
+updates and rollback. Written for DSH **0.4.0-rc.1** on macOS; the same flow
 applies to any managed profile.
 
 > The bundle is Host-only: one plugin row registers eight runtime skills.

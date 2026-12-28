@@ -29,7 +29,7 @@ copy exists.
 ## Quick start
 
 Install from **Plugins → Add plugin → Install a third-party plugin** with
-`https://github.com/Chonwai/dsh-gsap-skills#v1.0.9`, accept **Enable now**, then
+`https://github.com/Chonwai/dsh-gsap-skills#v1.0.10`, accept **Enable now**, then
 **restart DSH** and open a session; load `/gsap-core`. Other channels (release
 tarball, agent/`plugin_manager`, future npm), verification, layer migration and
 troubleshooting: [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md).
@@ -91,8 +91,10 @@ silently rot.
 
 ## Requirements
 
-- DeepSeek Harness **0.2.2-rc.1** (`engines.dsh: ">=0.2.2-rc.1 <0.3.0"`).
-- Node.js **>= 22** (inherited from the Harness).
+- DeepSeek Harness **0.4.0-rc.1 or newer within the 0.4.x line**
+  (`engines.dsh: "^0.4.0-rc.1"`).
+- Node.js **>= 22** to develop or test this package; the DSH 0.4 host itself
+  requires **Node.js ^24.22.3 || >=26.13.1**.
 - A managed DSH profile (the Desktop app's `desktop` profile, or a CLI-managed
   profile).
 - **GSAP itself is not included.** The skills only document how to use it; each
@@ -204,7 +206,7 @@ package tree is present; **SKIP is not verification, only a real `PASS` counts.*
   no GSAP library is bundled.
 - **Upstream fixes.** Issues #20/#21/#23 were open on 2026-11-09; the vendored
   corrections are this bundle's, not upstream's.
-- **Non-macOS hosts** and DSH versions other than 0.2.2-rc.1.
+- **Non-macOS hosts** and DSH versions outside the declared `^0.4.0-rc.1` range.
 - **No npm release:** installed from a checkout only (`private: true`).
 
 ## Known upstream issues
